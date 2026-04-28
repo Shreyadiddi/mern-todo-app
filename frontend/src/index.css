@@ -1,0 +1,26 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #F5F3EE;
+  --surface: #FFFFFF;
+  --border: #E2DDD6;
+  --text-primary: #1A1714;
+  --text-secondary: #7A756E;
+  --accent: #2C5F2E;
+  --accent-light: #EEF3EE;
+  --danger: #B84040;
+  --done-bg: #F9F8F6;
+  --done-text: #A09A93;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
