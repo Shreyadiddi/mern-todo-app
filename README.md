@@ -33,7 +33,7 @@ mern-todo/
 1. Go to [https://cloud.mongodb.com](https://cloud.mongodb.com) and create a free account.
 2. Create a new **Cluster** (free M0 tier is fine).
 3. Click **Connect → Drivers**, select Node.js, and copy the connection string.
-4. It looks like: `mongodb+srv://yourname:yourpassword@cluster0.xxxxx.mongodb.net/`
+4. It looks like: `your-mongodb-atlas-connection-string-here`
 
 ### Step 2 — Backend Setup
 
