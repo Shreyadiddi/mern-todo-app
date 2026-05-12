@@ -12,6 +12,8 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [inputError, setInputError] = useState(false);
+  const [editID, setEditID] = useState(null);
+  const [editText, setEditText] = useState("");
 
   // ── Fetch all tasks on mount ──────────────────────────────────
   useEffect(() => {
@@ -62,6 +64,20 @@ function App() {
         setTasks(tasks.filter((t) => t._id !== id));
       })
       .catch(() => setError("Failed to delete task."));
+  };
+
+  // ── Edit task ─────────────────────────────────────────────
+  const editTask = (id) => {
+    if(!editText.trim()) return;
+
+    axios
+      .put(`${API}/tasks/${id}`, { text: editText})
+      .then((res) => {
+        setTasks(tasks.map((t) => (t._id === id ? res.data : t)));
+        setEditID(null);
+        setEditText("");
+      })
+      .catch(() => setError("failed to edit task,"));
   };
 
   // ── Filter tasks ──────────────────────────────────────────────
@@ -148,6 +164,12 @@ function App() {
                 task={task}
                 onToggle={toggleTask}
                 onDelete={deleteTask}
+
+                editID={editID}
+                editText={editText}
+                setEditID={setEditID}
+                setEditText={setEditText}
+                onEdit={editTask}
               />
             ))
           )}
@@ -159,7 +181,16 @@ function App() {
 }
 
 // ── Task Item Component ───────────────────────────────────────
-function TaskItem({ task, onToggle, onDelete }) {
+function TaskItem({ 
+  task, 
+  onToggle, 
+  onDelete,
+  editID,
+  editText,
+  setEditID,
+  setEditText,
+  onEdit,
+   }) {
   const date = new Date(task.createdAt).toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
@@ -174,15 +205,58 @@ function TaskItem({ task, onToggle, onDelete }) {
       >
         {task.done && <CheckIcon />}
       </button>
-      <span className="task-text">{task.text}</span>
+      {editID === task._id ? (
+        <input 
+        type="text"
+        value={editText}
+        onChange={(e) => setEditText(e.target.value)}
+        className="edit-input"
+        />
+      ) : (
+        <span className="task-text">{task.text}</span>
+      )}
       <span className="task-meta">{date}</span>
-      <button
-        className="delete-btn"
-        onClick={() => onDelete(task._id)}
-        title="Delete task"
-      >
-        <TrashIcon />
-      </button>
+      
+      {editID == task._id ? (
+        <>
+         <button
+          className="save-btn"
+          onClick={() => onEdit(task._id)}
+        >
+          Save
+        </button>
+
+        <button
+          className="cancel-btn"
+          onClick={() => {
+            setEditID(null);
+            setEditText("");
+          }}
+        >
+          Cancel
+        </button>
+        </>
+      ) : (
+        <>
+         <button
+          className="edit-btn"
+          onClick={() => {
+            setEditID(task._id);
+            setEditText(task.text);
+          }}
+        >
+          Edit
+        </button>
+
+        <button
+          className="delete-btn"
+          onClick={() => onDelete(task._id)}
+          title="Delete task"
+        >
+          <TrashIcon />
+        </button>
+      </>
+      )}
     </div>
   );
 }

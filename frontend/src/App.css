@@ -193,7 +193,7 @@
   padding: 15px 18px;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   box-shadow: var(--shadow);
   transition: border-color 0.15s;
   animation: slideIn 0.22s ease;
@@ -331,4 +331,57 @@
 
 @keyframes spin {
   to { transform: rotate(360deg); }
+}
+
+/* ── Edit Task Styles ───────────────────────── */
+
+.edit-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  outline: none;
+  background: white;
+}
+
+.edit-btn,
+.save-btn,
+.cancel-btn {
+  border: none;
+  outline: none;
+  padding: 10px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 80px;
+  height: 42px;
+
+  transition: all 0.2s ease;
+}
+
+.edit-btn {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.edit-btn:hover {
+  background: #e5e7eb;
+}
+
+.save-btn {
+  background: #2f6b2f;
+  color: white;
+}
+
+.cancel-btn {
+  background: #e5e7eb;
+  color: #111;
 }

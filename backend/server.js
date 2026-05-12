@@ -80,6 +80,31 @@ app.patch("/tasks/:id", async (req, res) => {
   }
 });
 
+// PUT /tasks/:id → Edit task text
+app.put("/tasks/:id", async (req, res) => {
+  try {
+    const { text } = req.body;
+
+    if(!text || text.trim() === "") {
+      return res.status(400).json({error: "Task text cannot be empty"});
+    }
+
+    const updatedTask = await Task.findByIdAndUpdate(
+      req.params.id,
+      { text: text.trim() },
+      { new: true }
+    );
+
+    if (!updatedTask) {
+      return res.status(404).json({ error: "Task not found" });
+    }
+
+    res.json(updatedTask);
+  } catch (err) {
+    res.status(500).json({error: "Failed to edit task"});
+  }
+}); 
+
 // DELETE /tasks/:id → Delete a task
 app.delete("/tasks/:id", async (req, res) => {
   try {
